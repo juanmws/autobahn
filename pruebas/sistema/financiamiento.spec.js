@@ -35,3 +35,29 @@ test('un abono menor que el mínimo muestra el error junto al campo (FA-1)', asy
   await expect(page.locator('#error-abono')).toHaveText('El abono mínimo para este auto es de B/. 5,500.00 (20 % del precio)');
   await expect(page.getByLabel('Abono (B/.)')).toHaveAttribute('aria-invalid', 'true');
 });
+
+// CU-04, FA-3 (DEF-002, hallado por la prueba CP-IA-RF04-01 que generó Claude en el E3): si el usuario cambia el abono
+// o el plazo después de calcular, el resultado anterior ya no corresponde a lo que dice el formulario y se borra
+test.describe('FA-3: recalcular con otros valores', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/autos/2/financiamiento?abono=5500&plazo=60');
+    await expect(page.getByRole('heading', { name: 'Resultado a 60 meses' })).toBeVisible();
+  });
+
+  test('cambiar el abono borra el resultado anterior', async ({ page }) => {
+    await page.getByLabel('Abono (B/.)').fill('6000');
+    await expect(page.locator('.resultado')).toHaveCount(0);
+  });
+
+  test('cambiar el plazo borra el resultado anterior', async ({ page }) => {
+    await page.getByLabel('Plazo').selectOption('72');
+    await expect(page.locator('.resultado')).toHaveCount(0);
+  });
+
+  test('al presionar "Calcular" aparece el resultado con los valores nuevos', async ({ page }) => {
+    await page.getByLabel('Abono (B/.)').fill('6000');
+    await page.getByRole('button', { name: 'Calcular' }).click();
+    await expect(page.getByRole('heading', { name: 'Resultado a 60 meses' })).toBeVisible();
+    await expect(page.locator('#abono')).toHaveValue('6000');
+  });
+});
