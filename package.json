@@ -16,7 +16,8 @@
     "test:sistema:sin-firefox": "playwright test --project=chromium --project=webkit --project=celular",
     "test:accesibilidad": "node pruebas/accesibilidad/lighthouse.js",
     "test:carga": "node --disable-warning=ExperimentalWarning pruebas/carga/ejecutar.js",
-    "test:mutacion": "stryker run"
+    "test:mutacion": "stryker run",
+    "test:ia": "playwright test --config pruebas/ia/playwright.config.js"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
