@@ -75,3 +75,21 @@ describe('RNF-03: contraste de los pares de texto', () => {
     expect(contraste(PALETA.azafran, PALETA.alabastro)).toBeLessThan(3);
   });
 });
+
+// DEF-003, hallado por la prueba CP-IA-RNF03-02 que generó Claude en el E3: el texto de ejemplo (placeholder) de
+// los campos usaba el gris del navegador (#757575), que sobre el alabastro da 3.86:1. Lighthouse no lo detecta
+// porque su auditoría de contraste no revisa los placeholder.
+describe('RNF-03: texto de ejemplo de los campos', () => {
+  const regla = hoja.match(/::placeholder\s*\{([^}]*)\}/);
+
+  test('la hoja le da al placeholder un color de la paleta con opacidad completa', () => {
+    expect(regla).not.toBeNull();
+    expect(regla[1]).toMatch(/opacity:\s*1;/);
+  });
+
+  test('ese color llega a 4.5:1 sobre el alabastro y sobre el platino', () => {
+    const nombre = regla[1].match(/color:\s*var\(--([a-z]+)\)/)[1];
+    expect(contraste(PALETA[nombre], PALETA.alabastro)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(PALETA[nombre], PALETA.platino)).toBeGreaterThanOrEqual(4.5);
+  });
+});
