@@ -7,7 +7,8 @@ const MENSAJE_FALLIDO = 'Correo o contraseña incorrectos.';
 // DEF-001 (SonarQube Cloud, regla S5146): después de iniciar sesión solo se vuelve a una de las páginas que
 // piden sesión, y la dirección se rearma con datos validados en lugar de copiar la que llegó. Cualquier otra
 // cosa lleva al inicio.
-const ORIGEN = 'http://autobahn.local';
+// Origen ficticio, solo para interpretar la ruta con URL; nunca se le hace una solicitud
+const ORIGEN = 'https://autobahn.invalid';
 const PAGINAS_FIJAS = ['/mi-cuenta', '/vender', '/admin', '/admin/publicaciones'];
 const ACCIONES_REVISION = ['aprobar', 'rechazar'];
 
