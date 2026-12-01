@@ -68,6 +68,39 @@ describe('iniciar sesión', () => {
       const { res } = await iniciarSesion(CLIENTE, `?volver=${encodeURIComponent(destino)}`);
       expect(res.headers.location).toBe('/');
     });
+
+  // DEF-001 (SonarQube Cloud, regla S5146): la dirección de vuelta se rearma a partir de las páginas que
+  // piden sesión, en lugar de copiar la que llega en la consulta
+  test.each([
+    ['/mi-cuenta', '/mi-cuenta'],
+    ['/vender', '/vender'],
+    ['/admin/publicaciones', '/admin/publicaciones'],
+    ['/autos/7/oferta', '/autos/7/oferta'],
+    ['/autos/7/prueba-de-manejo', '/autos/7/prueba-de-manejo'],
+    ['/autos/7/prueba-de-manejo?fecha=2026-10-21&hora=9&licencia=2027-01-31',
+      '/autos/7/prueba-de-manejo?fecha=2026-10-21&hora=9&licencia=2027-01-31'],
+    ['/publicaciones/AU-0041', '/publicaciones/AU-0041'],
+    ['/admin/publicaciones/AU-0041?accion=rechazar', '/admin/publicaciones/AU-0041?accion=rechazar'],
+    ['/citas/PM-0003', '/citas/PM-0003'],
+  ])('vuelve a la página que pide sesión: %s', async (destino, esperado) => {
+    const { res } = await iniciarSesion(CLIENTE, `?volver=${encodeURIComponent(destino)}`);
+    expect(res.headers.location).toBe(esperado);
+  });
+
+  test.each([
+    ['una página que no pide sesión', '/catalogo?marca=BMW', '/'],
+    ['una ruta que sale de la ficha con ..', '/autos/7/oferta/../../../admin/../x', '/'],
+    ['un tabulador que el navegador quitaría', '/\t/otro-sitio.com', '/'],
+    ['un esquema javascript', 'javascript:alert(1)', '/'],
+    ['un número de auto que no es número', '/autos/7a/oferta', '/'],
+    ['un código de publicación con otro prefijo', '/publicaciones/PM-0041', '/'],
+    ['datos de la cita que no tienen el formato', '/autos/7/prueba-de-manejo?fecha=mañana&hora=x&licencia=%3Cscript%3E',
+      '/autos/7/prueba-de-manejo'],
+    ['una acción desconocida', '/admin/publicaciones/AU-0041?accion=borrar', '/admin/publicaciones/AU-0041'],
+  ])('con %s vuelve al inicio o descarta lo que sobra', async (_caso, destino, esperado) => {
+    const { res } = await iniciarSesion(CLIENTE, `?volver=${encodeURIComponent(destino)}`);
+    expect(res.headers.location).toBe(esperado);
+  });
 });
 
 describe('roles (RNF-04)', () => {
