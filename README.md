@@ -128,14 +128,15 @@ entregable.
 
 ## Defectos
 
-Defectos que encontraron las pruebas automatizadas del E3. Los tres se corrigieron en el PR #15 y quedan
-cubiertos por pruebas de regresión.
+Defectos que encontraron las pruebas automatizadas del E3, registrados como issues con sus pasos, evidencia
+(`docs/defectos/`), severidad y prioridad. Los tres se corrigieron en el PR #15 y quedan cubiertos por pruebas
+de regresión.
 
-| ID | Defecto | Encontrado por | Corrección | Prueba que lo cubre |
-|:--|:--|:--|:--|:--|
-| DEF-001 | Redirección abierta después de iniciar sesión (regla S5146 de SonarQube Cloud, RNF-04 y RNF-06) | SonarQube Cloud | ef6395d y 23ac082: la dirección de vuelta se rearma con datos validados | `pruebas/integracion/sesion.test.js` |
-| DEF-002 | La calculadora no borraba el resultado al cambiar el abono o el plazo (CU-04, FA-3) | `pruebas/ia/cp-ia-rf04.spec.js` (Claude) | 15660e9: `publico/js/recalcular.js` | `pruebas/sistema/financiamiento.spec.js` |
-| DEF-003 | Texto de ejemplo de los campos con contraste de 3.86:1 (RNF-03) | `pruebas/ia/cp-ia-rnf03.spec.js` (Claude) | 95fee64: `::placeholder` en grafito (10.37:1) | `pruebas/unitarias/paleta.test.js` |
+| ID | Issue | Defecto | Encontrado por | Corrección | Prueba que lo cubre |
+|:--|:--|:--|:--|:--|:--|
+| DEF-001 | #16 | La redirección después de iniciar sesión copiaba el parámetro `volver` (vulnerabilidad S5146 de SonarQube Cloud, seguridad E; RNF-04 y RNF-06) | SonarQube Cloud | ef6395d y 23ac082: la dirección de vuelta se rearma con datos validados | `pruebas/integracion/sesion.test.js` |
+| DEF-002 | #17 | La calculadora no borraba el resultado al cambiar el abono o el plazo (CU-04, FA-3) | `pruebas/ia/cp-ia-rf04.spec.js` (Claude) | 15660e9: `publico/js/recalcular.js` | `pruebas/sistema/financiamiento.spec.js` |
+| DEF-003 | #18 | Texto de ejemplo de los campos con contraste de 3.86:1 (RNF-03) | `pruebas/ia/cp-ia-rnf03.spec.js` (Claude) | 95fee64: `::placeholder` en grafito (10.37:1) | `pruebas/unitarias/paleta.test.js` |
 
 ## GitHub y SonarQube Cloud
 
