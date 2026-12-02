@@ -1,0 +1,15 @@
+# Lo que no hace falta subir a Vercel: pruebas, informes y archivos locales
+coverage/
+informes/
+test-results/
+playwright-report/
+reports/
+.stryker-tmp/
+pruebas/
+datos/
+docs/
+scripts/
+.github/
+.vscode/
+.claude/
+.env*.local

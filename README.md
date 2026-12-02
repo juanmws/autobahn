@@ -149,3 +149,25 @@ de regresión.
 4. En GitHub, guardar el token como secreto del repositorio con el nombre `SONAR_TOKEN`.
 5. Confirmar que `sonar.organization` y `sonar.projectKey` de `sonar-project.properties`
    coinciden con los que muestra SonarQube Cloud.
+
+## Despliegue en Vercel
+
+Hay una versión de demostración en https://autobahn-gules.vercel.app (proyecto `autobahn` de Vercel). El
+proyecto no está conectado con GitHub: se despliega con la CLI de Vercel desde esta carpeta.
+
+- `api/index.js` arma la aplicación como una sola función de Node.js y `vercel.json` le manda todas las
+  rutas. Los archivos de `publico/` los sirve la CDN de Vercel.
+- En Vercel solo se puede escribir en `/tmp`, así que la base SQLite y las fotos que suben los clientes viven
+  ahí. Cada instancia de la función arranca con los datos de prueba. Lo que se crea en ella (cuentas,
+  publicaciones, citas, ofertas) se pierde cuando la instancia se recicla, y otra instancia no ve esos datos ni
+  las sesiones abiertas en la primera. Para que los datos duren haría falta una base de datos externa.
+- La función fija la zona horaria de Panamá, porque las funciones de Vercel corren en UTC.
+- El proyecto de Vercel tiene la variable `SESION_SECRETO` en producción y en vista previa. Los usuarios de
+  prueba de este README también funcionan en la demostración.
+
+Para volver a desplegar (con la CLI de Vercel y la sesión iniciada en la cuenta del proyecto):
+
+```sh
+vercel link --project autobahn   # solo la primera vez en esta carpeta
+vercel deploy --prod
+```
