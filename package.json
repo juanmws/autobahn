@@ -15,7 +15,9 @@
     "test:sistema": "playwright test",
     "test:sistema:sin-firefox": "playwright test --project=chromium --project=webkit --project=celular",
     "test:accesibilidad": "node pruebas/accesibilidad/lighthouse.js",
-    "test:carga": "node --disable-warning=ExperimentalWarning pruebas/carga/ejecutar.js"
+    "test:carga": "node --disable-warning=ExperimentalWarning pruebas/carga/ejecutar.js",
+    "test:mutacion": "stryker run",
+    "test:ia": "playwright test --config pruebas/ia/playwright.config.js"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
@@ -28,6 +30,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/jest-runner": "10.1.1",
     "jest": "^30.5.2",
     "supertest": "^7.3.1"
   }

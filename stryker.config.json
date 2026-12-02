@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comentario": "Pruebas de mutación del E3 sobre las reglas de dos funcionalidades: RF-04 (financiamiento) y RF-07 (prueba de manejo). Stryker cambia el código de a un cambio por vez (mutante) y corre las pruebas de Jest que cubren esa línea: si alguna falla, el mutante muere; si todas pasan, queda vivo.",
+  "packageManager": "npm",
+  "testRunner": "jest",
+  "jest": {
+    "projectType": "custom",
+    "configFile": "jest.config.js",
+    "enableFindRelatedTests": true
+  },
+  "testRunnerNodeArgs": ["--disable-warning=ExperimentalWarning"],
+  "coverageAnalysis": "perTest",
+  "mutate": ["src/reglas/financiamiento.js", "src/reglas/citas.js"],
+  "reporters": ["html", "json", "clear-text", "progress"],
+  "htmlReporter": { "fileName": "informes/mutacion/index.html" },
+  "jsonReporter": { "fileName": "informes/mutacion/mutacion.json" },
+  "clearTextReporter": { "allowColor": false, "logTests": false, "maxTestsToLog": 0 },
+  "tempDirName": ".stryker-tmp",
+  "thresholds": { "high": 90, "low": 80, "break": null }
+}

@@ -47,7 +47,14 @@ la lista completa está en `docs/creditos-fotos.md`. Si una foto se cambia, hay 
 | `npm run test:sistema:sin-firefox` | Las mismas, sin Firefox (ver nota) |
 | `npm run test:accesibilidad` | RNF-03: Lighthouse (Accesibilidad) en las 16 páginas, también las del cliente y del administrador; informes en `informes/lighthouse/` |
 | `npm run test:carga` | RNF-01: prueba de carga con k6 en Docker, 500 autos y 20 usuarios simultáneos; resumen en `informes/carga/` |
+| `npm run test:mutacion` | Pruebas de mutación con StrykerJS sobre `src/reglas/financiamiento.js` (RF-04) y `src/reglas/citas.js` (RF-07); informe en `informes/mutacion/` |
+| `npm run test:ia` | Pruebas generadas con Claude en el E3 (`pruebas/ia/`), tal como las entregó la IA: RF-04 y RNF-03 (accesibilidad); servidor propio en el puerto 3400 |
 | `npm run bd:reiniciar` | Borra la base local y las fotos que subieron los clientes, y crea la base de nuevo con los datos de prueba |
+
+Las pruebas de sistema incluyen, en `pruebas/sistema/e3/`, los cinco casos del E2 automatizados en el E3
+(CP-RF01, CP-RF04, CP-RF05, CP-RF07 y CP-RF08), con los mismos escenarios, datos y resultados esperados.
+Cada caso levanta su propio servidor con la base de prueba en memoria y la fecha fija del 30/10/2026 a las
+10:00. Son de escritorio: en el proyecto celular se omiten.
 
 La primera vez que se usan las pruebas de sistema hay que descargar los navegadores:
 `npx playwright install`.
@@ -118,6 +125,18 @@ entregable.
 | Fecha | Requisito | Antes (E1) | Ahora |
 |:--|:--|:--|:--|
 | 27/10/2026 | RNF-08. Identidad visual | Paleta de Color Hunt: crema #F7F1DE, salvia #B0BA99, cobre #9D6638 y café #4E220F | Paleta de Coolors (https://coolors.co/palette/cfdbd5-e8eddf-f5cb5c-242423-333533): alabastro #E8EDDF para el fondo, platino #CFDBD5 para superficies secundarias, asfalto #242423 para el texto, la cabecera y los botones, grafito #333533 para el letrero y el pie, y azafrán #F5CB5C para el logotipo y los acentos. El azafrán sobre los fondos claros da 1.30:1, así que nunca es texto ahí; lo comprueba `pruebas/unitarias/paleta.test.js` |
+
+## Defectos
+
+Defectos que encontraron las pruebas automatizadas del E3, registrados como issues con sus pasos, evidencia
+(`docs/defectos/`), severidad y prioridad. Los tres se corrigieron en el PR #15 y quedan cubiertos por pruebas
+de regresión.
+
+| ID | Issue | Defecto | Encontrado por | Corrección | Prueba que lo cubre |
+|:--|:--|:--|:--|:--|:--|
+| DEF-001 | #16 | La redirección después de iniciar sesión copiaba el parámetro `volver` (vulnerabilidad S5146 de SonarQube Cloud, seguridad E; RNF-04 y RNF-06) | SonarQube Cloud | ef6395d y 23ac082: la dirección de vuelta se rearma con datos validados | `pruebas/integracion/sesion.test.js` |
+| DEF-002 | #17 | La calculadora no borraba el resultado al cambiar el abono o el plazo (CU-04, FA-3) | `pruebas/ia/cp-ia-rf04.spec.js` (Claude) | 15660e9: `publico/js/recalcular.js` | `pruebas/sistema/financiamiento.spec.js` |
+| DEF-003 | #18 | Texto de ejemplo de los campos con contraste de 3.86:1 (RNF-03) | `pruebas/ia/cp-ia-rnf03.spec.js` (Claude) | 95fee64: `::placeholder` en grafito (10.37:1) | `pruebas/unitarias/paleta.test.js` |
 
 ## GitHub y SonarQube Cloud
 
