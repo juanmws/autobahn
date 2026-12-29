@@ -10,3 +10,5 @@ playwright-report/
 informes/
 .stryker-tmp/
 reports/
+.vercel
+.env*
