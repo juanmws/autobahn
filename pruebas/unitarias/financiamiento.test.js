@@ -30,6 +30,15 @@ describe('leerMonto', () => {
   test.each(['', 'abc', '-5', '6000.555', '1e3', '6.000,50', undefined])('"%s" no es un monto válido', (texto) => {
     expect(leerMonto(texto)).toBeNull();
   });
+
+  // E3, pruebas de mutación (StrykerJS): el prefijo B/. solo se quita al principio y el espacio es opcional
+  test('"B/.6000", sin espacio después del prefijo, son 600000 centavos', () => {
+    expect(leerMonto('B/.6000')).toBe(600000);
+  });
+
+  test('"60B/.00", con el prefijo en medio del número, no es un monto válido', () => {
+    expect(leerMonto('60B/.00')).toBeNull();
+  });
 });
 
 describe('abonoMinimo', () => {
@@ -105,6 +114,22 @@ describe('calcularFinanciamiento', () => {
   test('un abono que no se pudo leer da el mensaje de formato', () => {
     expect(calcularFinanciamiento({ ...NUEVO_A3, abonoCentavos: null, plazo: 12 }).errores)
       .toEqual({ abono: MENSAJES.formatoAbono });
+  });
+
+  // E3, pruebas de mutación (StrykerJS): un abono que no llegó se trata igual que uno ilegible
+  test('un abono que no llegó da el mensaje de formato', () => {
+    expect(calcularFinanciamiento({ ...NUEVO_A3, abonoCentavos: undefined, plazo: 12 }))
+      .toEqual({ valido: false, errores: { abono: MENSAJES.formatoAbono } });
+  });
+
+  // E3, pruebas de mutación (StrykerJS): el texto de cada mensaje es parte del requisito, no solo la constante.
+  // Monto mínimo: CU-04 del E1; plazo: CP-RF04-03 del E2; formato: RNF-02 (en español y dice cómo corregir).
+  test('los mensajes dicen qué falló y cómo corregirlo', () => {
+    expect(MENSAJES).toEqual({
+      formatoAbono: 'Escribe el abono en balboas, por ejemplo 6000 o 6000.50',
+      montoMinimo: 'El monto a financiar debe ser de al menos B/. 1,000.00',
+      plazo: 'Elige uno de los plazos permitidos',
+    });
   });
 
   test('informa los dos errores a la vez', () => {

@@ -5,7 +5,9 @@ const path = require('node:path');
 
 const RAIZ = path.join(__dirname, '..');
 
-async function levantarServidor({ puerto, bd = ':memory:' }) {
+async function levantarServidor({
+  puerto, bd = ':memory:', fecha = '2026-10-20T10:00:00', subidas = 'test-results/subidas',
+}) {
   const base = `http://localhost:${puerto}`;
   const proceso = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'src/servidor.js'], {
     cwd: RAIZ,
@@ -13,9 +15,9 @@ async function levantarServidor({ puerto, bd = ':memory:' }) {
       ...process.env,
       PORT: String(puerto),
       AUTOBAHN_BD: bd,
-      AUTOBAHN_FECHA: '2026-10-20T10:00:00',
+      AUTOBAHN_FECHA: fecha,
       SESION_SECRETO: 'secreto-de-las-revisiones-externas',
-      AUTOBAHN_SUBIDAS: 'test-results/subidas',
+      AUTOBAHN_SUBIDAS: subidas,
     },
     stdio: 'ignore',
   });

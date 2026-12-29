@@ -17,9 +17,11 @@ async function principal() {
   const { detener } = await levantarServidor({ puerto: PUERTO, bd: BD });
   try {
     // k6 corre en un contenedor y llega a la app de esta computadora por host.docker.internal
+    // Además del resumen, k6 guarda su tablero web como informe HTML (informes/carga/informe.html)
     execFileSync('docker', [
       'run', '--rm', '--add-host=host.docker.internal:host-gateway',
       '-v', `${__dirname}:/scripts:ro`, '-v', `${SALIDA}:/informes`,
+      '-e', 'K6_WEB_DASHBOARD=true', '-e', 'K6_WEB_DASHBOARD_EXPORT=/informes/informe.html',
       K6, 'run', '-e', `BASE=http://host.docker.internal:${PUERTO}`,
       '--summary-export=/informes/resumen.json', '/scripts/busqueda.js',
     ], { stdio: 'inherit' });

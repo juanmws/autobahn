@@ -15,7 +15,7 @@ centavos enteros.
 **Tecnología:** Node.js 22.13 o superior, Express 5, EJS 6, express-session, bcryptjs, Jest 30,
 Supertest 7, Playwright 1.64.
 
-**Especificación:** `../E1/e1-autobahn.md` (RF, RN y RNF) y `../E1/datos_e1.py` (casos de uso).
+**Especificación:** entregable E1 del proyecto (RF, RN, RNF y casos de uso).
 
 ## Restricciones globales
 

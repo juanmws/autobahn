@@ -574,6 +574,14 @@ a { color: inherit; }
   padding: 0.55rem 0.7rem;
 }
 
+/* DEF-003 (RNF-03): el gris del navegador no llega a 4.5:1 sobre el alabastro; el grafito sí (10.37:1). La
+   cursiva distingue el ejemplo de lo que escribe el usuario, y opacity: 1 evita que Firefox lo aclare. */
+.campo input::placeholder, .campo textarea::placeholder {
+  color: var(--grafito);
+  opacity: 1;
+  font-style: italic;
+}
+
 .campo [aria-invalid="true"] { border-width: 2px; }
 
 .campo-ayuda { margin: 0; min-height: 1.55em; }

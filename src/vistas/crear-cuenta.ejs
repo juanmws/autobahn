@@ -27,7 +27,7 @@
 
         <div class="campo">
           <label for="cedula">Cédula</label>
-          <input id="cedula" name="cedula" required placeholder="8-1016-1882" pattern="(?:[1-9]|1[0-3]|[EeNn]|[Pp][Ee])-[0-9]{1,4}-[0-9]{1,6}" value="<%= valores.cedula %>"<%- conError('cedula') %>>
+          <input id="cedula" name="cedula" required placeholder="8-0000-0000" pattern="(?:[1-9]|1[0-3]|[EeNn]|[Pp][Ee])-[0-9]{1,4}-[0-9]{1,6}" value="<%= valores.cedula %>"<%- conError('cedula') %>>
 <% if (errores.cedula) { %><p class="campo-error" id="error-cedula"><%= errores.cedula %></p><% } %>
         </div>
 

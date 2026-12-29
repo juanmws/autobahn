@@ -57,6 +57,27 @@ describe('validarSeleccion: formato y rangos', () => {
   test.each(['', '31/01/2028', '2028-02-30', 'mañana'])('rechaza el vencimiento de licencia "%s"', (vencimientoLicencia) => {
     expect(validarSeleccion({ ...valida, vencimientoLicencia }).errores).toEqual({ licencia: MENSAJES.licenciaFormato });
   });
+
+  // E3, pruebas de mutación (StrykerJS): Number() acepta " 9" y "1e1", así que el bloque se valida antes como texto
+  test.each([' 9', '9 ', '1e1'])('rechaza el bloque "%s" aunque Number() lo convierta en hora', (hora) => {
+    expect(validarSeleccion({ ...valida, hora })).toEqual({ valido: false, errores: { hora: MENSAJES.hora } });
+  });
+
+  test('sin día, sin bloque y sin licencia rechaza los tres campos', () => {
+    expect(validarSeleccion({ hoy: MARTES })).toEqual({
+      valido: false,
+      errores: { fecha: MENSAJES.fecha, hora: MENSAJES.hora, licencia: MENSAJES.licenciaFormato },
+    });
+  });
+
+  // RNF-02: los mensajes están en español y dicen cómo corregir el dato
+  test('los mensajes de formato dicen cómo corregir el dato', () => {
+    expect([MENSAJES.fecha, MENSAJES.hora, MENSAJES.licenciaFormato]).toEqual([
+      'Elige uno de los días habilitados',
+      'Elige uno de los bloques libres',
+      'Escribe la fecha de vencimiento de tu licencia',
+    ]);
+  });
 });
 
 // Tabla de decisión del paso 4 del CU-07, en su orden: bloque libre, licencia, límite y mismo bloque
@@ -106,6 +127,17 @@ describe('validarCita', () => {
 
   test('una cita a la misma hora pero otro día no choca', () => {
     expect(validarCita({ ...base, citasDelCliente: [{ fecha: '2026-10-23', hora: 10 }] }).valido).toBe(true);
+  });
+
+  // E3, pruebas de mutación (StrykerJS): mismo día y otro bloque, como el paso 5 del CP-RF07-02 del E2
+  test('una cita el mismo día pero en otro bloque no choca', () => {
+    expect(validarCita({ ...base, citasDelCliente: [{ fecha: '2026-10-22', hora: 11 }] })).toEqual({ valido: true });
+  });
+
+  // E3, pruebas de mutación (StrykerJS): la cita de hoy todavía no pasó, así que cuenta para el límite de 2
+  test('una cita de hoy cuenta para el límite de citas', () => {
+    const citasDelCliente = [{ fecha: '2026-10-20', hora: 15 }, { fecha: '2026-10-23', hora: 9 }];
+    expect(validarCita({ ...base, citasDelCliente }).motivo).toBe('limite');
   });
 
   test('el bloque ocupado se informa antes que la licencia vencida', () => {
