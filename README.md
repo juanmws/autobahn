@@ -4,8 +4,21 @@ Marketplace web de autos nuevos y usados de marcas alemanas (Audi, BMW, Mercedes
 Volkswagen) en Panamá, con local en la Vía Ricardo J. Alfaro, al lado de la UTP. Es el sistema
 que se prueba en el proyecto final de Ingeniería de Software Aplicada III (grupo 1GS134).
 
-La especificación está en `../E1/e1-autobahn.md` (requisitos y reglas de negocio) y
-`../E1/datos_e1.py` (casos de uso). El plan de esta base está en `docs/plan-base.md`.
+El plan de esta base está en `docs/plan-base.md`.
+
+## Capturas
+
+### Catálogo
+
+![Catálogo con los filtros de búsqueda y las tarjetas de los autos](docs/capturas/catalogo.jpg)
+
+### Ficha del auto
+
+![Ficha de un auto con su foto, precio y especificaciones](docs/capturas/ficha.jpg)
+
+### Calculadora de financiamiento
+
+![Calculadora con el abono, el plazo y la cuota mensual resultante](docs/capturas/calculadora.jpg)
 
 ## Instalación
 
