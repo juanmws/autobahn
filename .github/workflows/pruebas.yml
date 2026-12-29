@@ -36,7 +36,7 @@ jobs:
 
       - name: Análisis de SonarQube Cloud
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
 
   sistema:
     runs-on: ubuntu-latest
