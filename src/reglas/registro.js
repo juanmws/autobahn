@@ -11,7 +11,7 @@ const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MENSAJES = {
   nombre: 'Escribe tu nombre: de 2 a 50 letras',
   apellido: 'Escribe tu apellido: de 2 a 50 letras',
-  cedula: 'Escribe la cédula con el formato provincia-tomo-asiento, por ejemplo 8-1016-1882 (o con E, N o PE)',
+  cedula: 'Escribe la cédula con el formato provincia-tomo-asiento, por ejemplo 8-0000-0000 (o con E, N o PE)',
   fechaNacimiento: 'Escribe tu fecha de nacimiento',
   menorDeEdad: 'Debes tener 18 años o más para crear una cuenta',
   telefono: 'Escribe un celular de 8 dígitos que empiece con 6, por ejemplo 6123-4567',

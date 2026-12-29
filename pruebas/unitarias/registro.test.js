@@ -52,7 +52,7 @@ describe('validarRegistro', () => {
   });
 
   describe('cédula panameña', () => {
-    test.each(['8-1016-1882', '13-123-1234', 'PE-12-345', 'E-8-123456', 'N-19-1234', 'pe-12-345'])('acepta "%s"', (cedula) => {
+    test.each(['8-0000-0000', '13-123-1234', 'PE-12-345', 'E-8-123456', 'N-19-1234', 'pe-12-345'])('acepta "%s"', (cedula) => {
       expect(validarRegistro({ ...VALIDO, cedula }, { hoy: HOY }).valido).toBe(true);
     });
 
